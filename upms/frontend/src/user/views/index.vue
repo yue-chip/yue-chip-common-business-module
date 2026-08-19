@@ -1,7 +1,7 @@
 <template>
     <div>
         <a-card>
-            <a-form ref="from" :model="searchModel" :label-col="{ span: 5, offset: 0 }">
+            <a-form ref="from" :model="searchModel" :label-col="{ span: 4, offset: 0 }">
                 <a-row>
                     <a-col :span="6">
                         <a-form-item label="姓名" name="name" ref="name">
@@ -9,14 +9,8 @@
                         </a-form-item>
                     </a-col>
                     <a-col :span="6">
-                        <a-form-item label="账号" name="name" ref="name">
-                            <a-input placeholder="请输入账号" v-model:value="searchModel.username" />
-                        </a-form-item>
                     </a-col>
                     <a-col :span="6">
-                        <a-form-item label="号码" name="号码" ref="name">
-                            <a-input placeholder="请输入号码" v-model:value="searchModel.phoneNumber" />
-                        </a-form-item>
                     </a-col>
                     <a-col :span="6">
                     </a-col>
@@ -37,7 +31,6 @@
                                     </template>
                                     添加
                                 </a-button>
-
                                 <a-button type="primary" danger @click="del(selectedRowKeys)">
                                     <template #icon>
                                         <DeleteOutlined />
@@ -56,7 +49,7 @@
 
             }" :locale="zhCN">
                 <a-table rowKey="id" :row-selection="rowSelection" :columns="columns" :data-source="dataList"
-                    :pagination="pagination" :loading="loading">
+                    :pagination="pagination" :loading="loading" :scroll="{ x: 2200 }">
                     <template #bodyCell="{ column, text, record }">
                         <template v-if="column.key === 'isSms'">
                             <a-switch @change="smsChange(record)" v-model:checked="record.isSms" checked-children="开"
@@ -79,16 +72,6 @@
                                         <EditOutlined />
                                     </template>
                                     修改
-                                </a-button>
-                                <a-button size="small" @click="changestate('DISABLE', record.id)"
-                                    v-if="record.state?.name == 'NORMAL'" :loading="btnLoading">
-
-                                    禁用
-                                </a-button>
-                                <a-button  size="small" @click="changestate('NORMAL', record.id)"
-                                    v-else :loading="btnLoading">
-
-                                    解禁
                                 </a-button>
                                 <a-button size="small" @click="resetPwd(record.id)">
                                     <template #icon>
@@ -198,11 +181,11 @@ const columns = [
         dataIndex: 'identificationNumber',
         key: 'identificationNumber',
     },
-    // {
-    //   title: '状态',
-    //   dataIndex: ['state','desc'],
-    //   key: ['state','name'],
-    // },
+    {
+        title: '状态',
+        dataIndex: ['state', 'desc'],
+        key: ['state', 'name'],
+    },
     {
         title: '接收短信通知',
         key: "isSms",
@@ -313,7 +296,6 @@ function edit(id: string) {
 
 
 function del(id: string[]) {
-
     if (!id || id.length === 0) {
         message.error("请选择要删除的数据！")
         return;
@@ -369,18 +351,7 @@ const resetPwd = (id: string) => {
     updateModel.value.id = id;
     visibleUpdatePassword.value = true;
 }
-const btnLoading = ref(false);
-const changestate = (state: string, id: string) => {
-    // btnLoading.value = true;
-    axios.axiosPut(`/upms/console/user/update/state`, { state: state, userId: id },
-        (data: any) => {
-            if (data.status === 200) {
-                message.info(data.message);
-                btnLoading.value = false;
-                search();
-            }
-        }, null, null)
-}
+
 </script>
 
 <style scoped></style>

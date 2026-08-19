@@ -13,10 +13,10 @@
                 <a-input placeholder="请输入姓名" v-model:value="addOrUpdateModel.name" />
             </a-form-item>
             <a-form-item label="所属机构" name="organizationalId" ref="organizationalId"
-                :rules="{ required: true, message: '请选择所属机构', trigger: 'change' }">
+                :rules="{ required: false, message: '请选择所属机构', trigger: 'change' }">
                 <a-tree-select v-model:value="addOrUpdateModel.organizationalId" tree-data-simple-mode
                     style="width: 100%" :tree-data="treeData" allow-clear :show-checked-strategy="SHOW_PARENT"
-                    placeholder="请选择所属机构" tree-node-filter-prop="label" multiple />
+                    placeholder="请选择所属机构" tree-node-filter-prop="label" />
             </a-form-item>
             <a-form-item label="电话号码" name="phoneNumber" ref="phoneNumber">
                 <a-input placeholder="请输入电话号码" v-model:value="addOrUpdateModel.phoneNumber" />
@@ -25,8 +25,15 @@
                 <a-input placeholder="请输入电子邮箱" v-model:value="addOrUpdateModel.email" />
             </a-form-item>
             <a-form-item label="证件类型" name="idCardType" ref="idCardType">
-                <a-select v-model:value="addOrUpdateModel.IdCardType">
+                <a-select v-model:value="addOrUpdateModel.idCardType">
                     <a-select-option value="0">身份证</a-select-option>
+                </a-select>
+            </a-form-item>
+            <a-form-item label="账户状态" name="state">
+                <a-select placeholder="状态" style="width: 100%;" v-model:value="addOrUpdateModel.state">
+                    <a-select-option :value="item.name" v-for="item in stateList"
+                        :key="item.name">{{ item.desc }}</a-select-option>
+
                 </a-select>
             </a-form-item>
             <a-form-item label="证书编号" name="certificateNumber" ref="certificateNumber">
@@ -107,7 +114,8 @@ let passwordDisabled = ref(false);
 let usernameDisabled = ref(false);
 const SHOW_PARENT = TreeSelect.SHOW_PARENT;
 let treeData: TreeSelectProps['treeData'] = ref([]);
-const fileList = ref([]);
+const stateList = ref<any>([])
+const fileList = ref<any>([]);
 const loading = ref<boolean>(false);
 let imageUrl = ref<string>('');
 let profilePhoto = ref<string>('');
@@ -123,7 +131,7 @@ const rules: any = {
 };
 let headers = computed(() => {
     const token = sessionStorage.getItem("access_token");
-    return { "Token": token };
+    return { "authorization": 'Bearer ' + token };
 })
 onMounted(() => {
     const id = route.query.id;
@@ -160,10 +168,13 @@ async function getInfo(id: string) {
         (data: any) => {
             if (data.status === 200) {
                 addOrUpdateModel.value = data.data;
-                addOrUpdateModel.value.organizationalId = addOrUpdateModel.value.organizationalList.map((item: string) => item.id);
+                addOrUpdateModel.value.idCardType = data.data.idCardType ? '0' : undefined
+                addOrUpdateModel.value.state = data.data.state ? data.data.state.name : undefined
+                // fileList.value = [{ url: '/api/file' + data.data.profilePhotoUrl, }]
                 imageUrl.value = "/api/file" + data.data.profilePhotoUrl;
                 otherPhotoUrl.value = "/api/file" + data.data.otherPhotoUrl;
-                console.log(addOrUpdateModel.value);
+                // addOrUpdateModel.value.organizationalId= addOrUpdateModel.value.organizationalList.map((item:string) => item.id);
+                // console.log( addOrUpdateModel.value);
 
             }
         }, null, null)
@@ -174,6 +185,8 @@ function save() {
     const id = route.query.id;
     if (id) {
         addOrUpdateModel.value.id = id;
+
+
     }
     from.value.validateFields().then(() => {
         if (addOrUpdateModel.value.id) {
@@ -274,6 +287,12 @@ const ispaly = () => {
     emit('ispaly', ismute.value)
 
 }
+const getStateList = () => {
+    axios.axiosGet("/common/enum", { params: { code: "state", version: 1 } }, (data: any) => {
+        stateList.value = JSON.parse(data.data.value);
+    }, null, null)
+}
+getStateList()
 </script>
 
 <style scoped></style>
