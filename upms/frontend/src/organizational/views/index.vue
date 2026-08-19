@@ -47,7 +47,7 @@
                                 </template>
                                 设置负责人
                             </a-button>
-                            <a-button v-if="record.children === undefined" @click="grid(record.id)" size="small">
+                            <a-button v-if="record.children.length === 0" @click="grid(record.id)" size="small">
                                 <template #icon>
                                     <MehOutlined />
                                 </template>
