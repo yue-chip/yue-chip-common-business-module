@@ -173,7 +173,7 @@ async function getInfo(id: string) {
                 // fileList.value = [{ url: '/api/file' + data.data.profilePhotoUrl, }]
                 imageUrl.value = "/api/file" + data.data.profilePhotoUrl;
                 otherPhotoUrl.value = "/api/file" + data.data.otherPhotoUrl;
-                addOrUpdateModel.value.organizationalId= addOrUpdateModel.value.organizationalList.map((item:any) => item.id);
+                // addOrUpdateModel.value.organizationalId= addOrUpdateModel.value.organizationalList.map((item:any) => item.id);
                 // console.log( addOrUpdateModel.value);
 
             }
@@ -190,7 +190,7 @@ function save() {
     }
     from.value.validateFields().then(() => {
         if (addOrUpdateModel.value.id) {
-            axios.axiosPut("/upms/console/user/update", addOrUpdateModel.value,
+            axios.axiosPut("/upms/console/user/update",{ ...addOrUpdateModel.value, organizationalId:[addOrUpdateModel.value.organizationalId]},
                 (data: any) => {
                     if (data.status === 200) {
                         message.info(data.message);
@@ -201,7 +201,7 @@ function save() {
             addOrUpdateModel.value.passwordI = Md5.hashStr(addOrUpdateModel.value.pass);
             addOrUpdateModel.value.pass = null;
             // addOrUpdateModel.value.organizationalList=[ addOrUpdateModel.value.organizationalId]
-            axios.axiosPost("/upms/console/user/add",{ ...addOrUpdateModel.value, organizationalId:addOrUpdateModel.value.organizationalId},
+            axios.axiosPost("/upms/console/user/add",{ ...addOrUpdateModel.value, organizationalId:[addOrUpdateModel.value.organizationalId]},
                 (data: any) => {
                     if (data.status === 200) {
                         message.info(data.message);
