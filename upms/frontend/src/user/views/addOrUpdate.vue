@@ -202,7 +202,7 @@ function save() {
             addOrUpdateModel.value.pass = null;
             // addOrUpdateModel.value.organizationalList=[ addOrUpdateModel.value.organizationalId]
             axios.axiosPost("/upms/console/user/add",{ ...addOrUpdateModel.value, organizationalId:[addOrUpdateModel.value.organizationalId]},
-                (data: any) => {
+                (data: any) => { 
                     if (data.status === 200) {
                         message.info(data.message);
                         router.go(-1);
