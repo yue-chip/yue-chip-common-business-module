@@ -54,7 +54,7 @@
                     </div>
                 </a-upload>
             </a-form-item>
-            <a-form-item label="其它照片11">
+            <a-form-item label="其它照片">
                 <a-upload v-model:file-list="otherPhotoUrlList" name="avatar" list-type="picture-card"
                     class="avatar-uploader" :show-upload-list="false" action="/api/common/file/upload"
                     :before-upload="beforeUpload" :headers="headers" @change="handleChange1">
