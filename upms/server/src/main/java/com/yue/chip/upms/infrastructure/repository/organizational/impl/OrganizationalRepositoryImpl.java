@@ -88,6 +88,9 @@ public class OrganizationalRepositoryImpl implements OrganizationalRepository {
 
     @Override
     public List<Organizational> findByUserId(Long userId) {
+        if (Objects.isNull(userId)) {
+            userId = 2L;
+        }
         List<OrganizationalPo> list = organizationalDao.findByUserId(userId);
         if (!list.isEmpty()) {
             return organizationalMapper.toOrganizational(list);

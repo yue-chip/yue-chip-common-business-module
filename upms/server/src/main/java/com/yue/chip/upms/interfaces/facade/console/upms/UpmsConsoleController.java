@@ -447,6 +447,7 @@ public class UpmsConsoleController {
     @GetMapping("/organizational/tree/select1")
     @Operation(description = "组织机构-树形结构下拉框选择(当前登录用户所属的机构)",summary = "组织机构-树形结构下拉框选择(当前登录用户所属的机构)")
     @SystemLog(value = "组织机构-树形结构下拉框选择(当前登录用户所属的机构)")
+    @AuthorizationIgnore
     public IResultData<List<OrganizationalTreeSelectVo>> organizationalTreeSelect1(){
         List<OrganizationalTreeListVo> treeListVos = organizationalRepository.findTree1(State.NORMAL);
         return ResultData.builder().data(organizationalMapper.toOrganizationalTreeSelectVo(treeListVos)).build();
