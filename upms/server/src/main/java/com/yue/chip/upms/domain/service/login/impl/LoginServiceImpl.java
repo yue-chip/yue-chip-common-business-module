@@ -78,9 +78,9 @@ public class LoginServiceImpl implements LoginService {
         }
         User user = optional.get();
         if (Objects.nonNull(user.getState())) {
-            if (Objects.equals(user.getState(),State.DISABLE)) {
-                throw new AuthenticationServiceException("该账号已被禁用！请联系管理员！");
-            }
+//            if (Objects.equals(user.getState(),State.DISABLE)) {
+//                throw new AuthenticationServiceException("该账号已被禁用！请联系管理员！");
+//            }
 //            else {
 //                upmsRepository.updateUserState(user.getId(), State.NORMAL);
 //            }
@@ -129,7 +129,7 @@ public class LoginServiceImpl implements LoginService {
         User user = optional.get();
         if (Objects.nonNull(user.getState())) {
             if (user.getState() == State.DISABLE) {
-                throw new AuthenticationServiceException("该账号已被禁用！请联系管理员！");
+//                throw new AuthenticationServiceException("该账号已被禁用！请联系管理员！");
             } else {
                 upmsRepository.updateUserState(user.getId(), State.NORMAL);
             }
@@ -138,8 +138,8 @@ public class LoginServiceImpl implements LoginService {
             Optional<SafetyPo> optionalSafetyPo = safetyDao.findById(1L);
             if (optionalSafetyPo.isPresent()) {
                 if (LocalDateTime.now().minusDays(optionalSafetyPo.get().getPasswordTime()).isAfter(user.getLastPasswordTime())) {
-                    upmsRepository.updateUserState(user.getId(), State.DISABLE);
-                    throw new AuthenticationServiceException("密码超过"+optionalSafetyPo.get().getPasswordTime()+"天未修改！该账号已被禁用！请联系管理员！");
+//                    upmsRepository.updateUserState(user.getId(), State.DISABLE);
+//                    throw new AuthenticationServiceException("密码超过"+optionalSafetyPo.get().getPasswordTime()+"天未修改！该账号已被禁用！请联系管理员！");
                 }
             }
         }
@@ -158,7 +158,7 @@ public class LoginServiceImpl implements LoginService {
         User user = optional.get();
         if (Objects.nonNull(user.getState())) {
             if (user.getState() == State.DISABLE) {
-                throw new AuthenticationServiceException("该账号已被禁用！请联系管理员！");
+//                throw new AuthenticationServiceException("该账号已被禁用！请联系管理员！");
             } else {
                 upmsRepository.updateUserState(user.getId(), State.NORMAL);
             }
@@ -167,8 +167,8 @@ public class LoginServiceImpl implements LoginService {
             Optional<SafetyPo> optionalSafetyPo = safetyDao.findById(1L);
             if (optionalSafetyPo.isPresent()) {
                 if (LocalDateTime.now().minusDays(optionalSafetyPo.get().getPasswordTime()).isAfter(user.getLastPasswordTime())) {
-                    upmsRepository.updateUserState(user.getId(), State.DISABLE);
-                    throw new AuthenticationServiceException("密码超过"+optionalSafetyPo.get().getPasswordTime()+"天未修改！该账号已被禁用！请联系管理员！");
+//                    upmsRepository.updateUserState(user.getId(), State.DISABLE);
+//                    throw new AuthenticationServiceException("密码超过"+optionalSafetyPo.get().getPasswordTime()+"天未修改！该账号已被禁用！请联系管理员！");
                 }
             }
         }
