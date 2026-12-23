@@ -35,6 +35,7 @@ dependencies {
     api 'com.tencentcloudapi:tencentcloud-sdk-java-sms'
 //    api "yue.chip:yue-chip-oauth2-resource-server"
 //    implementation 'org.springframework.boot:spring-boot-devtools'
+    api("org.springframework.security:spring-security-oauth2-jose")
     testImplementation 'org.springframework.boot:spring-boot-starter-test'
     compileOnly "org.mapstruct:mapstruct"
     compileOnly "org.mapstruct:mapstruct-processor"

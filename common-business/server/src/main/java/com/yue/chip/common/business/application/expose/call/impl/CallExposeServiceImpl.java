@@ -34,6 +34,7 @@ public class CallExposeServiceImpl implements CallExposeService {
 
     @Override
     public Optional<SingleCallByTtsResponseBodyExposeVo> call(String calledNumber, Object ttsParam, String ttsCode, Integer playTimes, Integer volume, String outId) {
+        log.info("开始拨打电话：".concat(calledNumber));
         SingleCallByTtsRequest request = SingleCallByTtsRequest.builder()
                 .calledNumber(calledNumber)
                 .ttsCode(ttsCode)
